@@ -80,7 +80,6 @@ from typing import List, Dict, Tuple, Iterable, Optional
 import aiohttp
 from aiohttp import ClientSession
 from bs4 import BeautifulSoup
-# noinspection PyProtectedMember
 from docopt import docopt
 from tabulate import tabulate
 
