@@ -78,7 +78,7 @@ git clone https://github.com/openmaptiles/openmaptiles-tools.git
 # Run scripts from the root of the tools repository
 cd openmaptiles-tools
 # Install required dependencies (might need to run with sudo
-python3.6 -m pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 # The PYTHONPATH=$PWD allows script to find its modules located in the current dir.
 PYTHONPATH=$PWD python3 bin/generate-imposm3 ../openmaptiles/openmaptiles.yaml
 ```
