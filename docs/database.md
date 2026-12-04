@@ -31,7 +31,7 @@ docker run \
   -e POSTGRES_DB       `# On first run, create this database`      \
   -e POSTGRES_USER     `# On first run, create this user/password` \
   -e POSTGRES_PASSWORD \
-  -v $DATA_DIR:/var/lib/postgresql/data  `# Use current directory/pgdata to store PostgreSQL data` \
+  -v $DATA_DIR:/var/lib/postgresql       `# Use current directory/pgdata to store PostgreSQL data (PG18+: data is in 18/docker subdir)` \
    openmaptiles/postgis:latest             `# Use the latest OpenMapTiles postgis image` \
    postgres
 ```

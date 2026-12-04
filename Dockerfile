@@ -47,7 +47,7 @@ RUN set -eux ;\
 FROM python:3.14-slim
 LABEL maintainer="Yuri Astrakhan <YuriAstrakhan@gmail.com>"
 
-ARG PG_MAJOR=14
+ARG PG_MAJOR=18
 ARG TOOLS_DIR=/usr/src/app
 
 WORKDIR /tileset
