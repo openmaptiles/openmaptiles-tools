@@ -36,5 +36,5 @@ setuptools.setup(
     license='MIT',
     scripts=scripts,
     install_requires=requirements,
-    python_requires='>=3.10',
+    python_requires='>=3.12',
 )
