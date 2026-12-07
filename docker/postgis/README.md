@@ -1,7 +1,7 @@
 # PostGIS + OSM-specific extensions Docker image
 [![Docker Automated build](https://img.shields.io/docker/automated/openmaptiles/postgis.svg)]()
 
-This images is based on PostgreSQL 14 and PostGIS 3.2 [Docker image](https://hub.docker.com/r/postgis/postgis/) and includes [osml10n extension](https://github.com/openmaptiles/mapnik-german-l10n.git) - OSM-specific label manipulation support.
+This images is based on PostgreSQL 18 and PostGIS 3.7 [Docker image](https://hub.docker.com/r/postgis/postgis/) and includes [osml10n extension](https://github.com/openmaptiles/mapnik-german-l10n.git) - OSM-specific label manipulation support.
 
 ## Usage
 
@@ -12,7 +12,7 @@ and mount our local directory `./data` as storage.
 
 ```bash
 docker run \
-    -v $(pwd)/data:/var/lib/postgresql/data \
+    -v $(pwd)/data:/var/lib/postgresql \
     -e POSTGRES_DB="openmaptiles" \
     -e POSTGRES_USER="openmaptiles" \
     -e POSTGRES_PASSWORD="openmaptiles" \

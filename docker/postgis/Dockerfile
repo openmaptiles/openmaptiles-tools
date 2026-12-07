@@ -1,4 +1,4 @@
-ARG BASE_POSTGIS_VER=14-3.7
+ARG BASE_POSTGIS_VER=18-3.7
 FROM postgis/postgis:$BASE_POSTGIS_VER
 
 LABEL maintainer="Yuri Astrakhan <YuriAstrakhan@gmail.com>"
@@ -15,7 +15,7 @@ ARG UTF8PROC_TAG=v2.5.0
 ARG UTF8PROC_REPO=https://github.com/JuliaLang/utf8proc.git
 
 # osml10n - https://github.com/openmaptiles/mapnik-german-l10n/releases
-ARG MAPNIK_GERMAN_L10N_TAG=v2.5.9.3
+ARG MAPNIK_GERMAN_L10N_TAG=v2.5.9.4
 ARG MAPNIK_GERMAN_L10N_REPO=https://github.com/openmaptiles/mapnik-german-l10n.git
 
 
