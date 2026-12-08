@@ -4,7 +4,7 @@
 
 # OMT_TOOLS_VERSION will be injected by the dockerhub auto-build environment
 ARG OMT_TOOLS_VERSION=latest
-FROM openmaptiles/import-data:${OMT_TOOLS_VERSION} as data
+FROM openmaptiles/import-data:${OMT_TOOLS_VERSION} AS data
 
 ARG OMT_TOOLS_VERSION
 RUN echo "**********************************************************" \
@@ -12,7 +12,7 @@ RUN echo "**********************************************************" \
  && echo "**********************************************************"
 
 
-FROM openmaptiles/postgis:${OMT_TOOLS_VERSION} as builder
+FROM openmaptiles/postgis:${OMT_TOOLS_VERSION} AS builder
 
 # Override PGDATA to change the default location of the Postgres data directory
 # to another place that has not been created as a volume
