@@ -7,12 +7,12 @@ LABEL maintainer="Yuri Astrakhan <YuriAstrakhan@gmail.com>"
 #ARG GEOS_VER=3.9.3
 
 # https://github.com/pramsey/pgsql-gzip/releases
-ARG PGSQL_GZIP_TAG=v1.0.0
+ARG PGSQL_GZIP_TAG=v1.1.1
 ARG PGSQL_GZIP_REPO=https://github.com/pramsey/pgsql-gzip.git
 
-# https://github.com/JuliaLang/utf8proc/releases
-ARG UTF8PROC_TAG=v2.5.0
-ARG UTF8PROC_REPO=https://github.com/JuliaLang/utf8proc.git
+# https://github.com/JuliaStrings/utf8proc/releases
+ARG UTF8PROC_TAG=v2.12.0
+ARG UTF8PROC_REPO=https://github.com/JuliaStrings/utf8proc.git
 
 # osml10n - https://github.com/openmaptiles/mapnik-german-l10n/releases
 ARG MAPNIK_GERMAN_L10N_TAG=v2.5.9.4
