@@ -1,6 +1,6 @@
-FROM golang:1.17 AS go-builder
+FROM golang:1.26-trixie AS go-builder
 ARG IMPOSM_REPO="https://github.com/omniscale/imposm3.git"
-ARG IMPOSM_VERSION="v0.11.1"
+ARG IMPOSM_VERSION="v0.14.2"
 
 # Build imposm
 RUN set -eux ;\
@@ -16,24 +16,23 @@ RUN set -eux ;\
     apt list --installed ;\
     \
     go version ;\
-    go get github.com/tools/godep ;\
     mkdir /build-bin ;\
     \
     /bin/bash -c 'echo ""; echo ""; echo "##### Build imposm3 -- $IMPOSM_REPO in version $IMPOSM_VERSION"' >&2 ;\
     #
     # get and build specific version of imposm
-    git clone --quiet --depth 1 $IMPOSM_REPO -b $IMPOSM_VERSION \
-        $GOPATH/src/github.com/omniscale/imposm3 ;\
-    cd $GOPATH/src/github.com/omniscale/imposm3 ;\
+    # imposm uses Go modules with a vendor dir, so it is built outside of GOPATH
+    git clone --quiet --depth 1 $IMPOSM_REPO -b $IMPOSM_VERSION /build/imposm3 ;\
+    cd /build/imposm3 ;\
     make build ;\
     # Older imposm executable was called imposm3 - rename it to the common name "imposm"
     ( [ -f imposm ] && mv imposm /build-bin/imposm || mv imposm3 /build-bin/imposm )
 
 
 # Build SPREET
-FROM rust:1.76 AS rust-builder
+FROM rust:1.100-trixie AS rust-builder
 ARG SPREET_REPO="https://github.com/flother/spreet"
-ARG SPREET_VERSION="v0.11.0"
+ARG SPREET_VERSION="v0.14.0"
 
 RUN set -eux ;\
     /bin/bash -c 'echo ""; echo ""; echo "##### Build Spreet -- $SPREET_REPO -- version $SPREET_VERSION"' >&2 ;\

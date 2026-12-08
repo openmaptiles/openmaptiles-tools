@@ -31,7 +31,8 @@ RUN set -eux  ;\
     wget --quiet https://dev.maptiler.download/geodata/omt/lake_centerline.geojson
 
 
-FROM osgeo/gdal:alpine-normal-3.5.1
+# osgeo/gdal images are published on ghcr.io since GDAL 3.7 (Docker Hub stopped at 3.6)
+FROM ghcr.io/osgeo/gdal:alpine-normal-3.13.3
 LABEL maintainer="Yuri Astrakhan <YuriAstrakhan@gmail.com>"
 
 ENV DATA_DIR=/import
