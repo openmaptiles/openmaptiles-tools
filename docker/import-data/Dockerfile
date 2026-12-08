@@ -1,5 +1,5 @@
 # Use a separate docker for downloading and cleanup to minimize final docker image
-FROM bash as downloader
+FROM bash AS downloader
 
 # Prepare Natural Earth data from http://www.naturalearthdata.com/
 COPY clean-natural-earth.sh /downloads/
