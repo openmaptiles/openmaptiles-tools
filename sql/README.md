@@ -153,3 +153,17 @@ __Example Mapbox Studio query:__
 ) AS data
 ```
 
+
+### omt_as_height ###
+
+Parse an [OSM height](https://wiki.openstreetmap.org/wiki/Key:height) in metres.
+Bare numbers and values ending in `m` use metres. Feet (`ft` or `'`), inches
+(`in` or `"`) and combined feet and inches (`7'4"`) are converted to metres.
+In a combined measurement the inch component must be less than 12.
+
+__Parameters:__
+
+- `text` i - Height from a tag.
+
+__Returns:__ `numeric` or NULL for malformed values or unsupported units.
+
