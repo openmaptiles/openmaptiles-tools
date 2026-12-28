@@ -1,0 +1,30 @@
+Output format is unaligned.
+Null display is "NULL".
+height|metres
+2|2
+2 m|2
+3m|3
+ -1.5 m |-1.5
+0|0
+1.2e2|120
+10 ft|3.0480
+2.5ft|0.76200
+6'|1.8288
+12"|0.3048
+6 in|0.1524
+7'4"|2.2352
+7' 4"|2.2352
+0'6.5"|0.16510
+-0'6"|-0.1524
+NULL|NULL
+|NULL
+m|NULL
+1 mile|NULL
+2 cm|NULL
+1,2 m|NULL
+3-4 m|NULL
+1m2|NULL
+3'12"|NULL
+3'4|NULL
+3'4" extra|NULL
+(26 rows)
